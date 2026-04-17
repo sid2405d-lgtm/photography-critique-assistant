@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Photography Critique Assistant",
+  "version": "1.0.0",
+  "description": "Upload a photo and get Gemini 3.1 Flash-Lite critique from a general photography perspective (street, landscape, and more).",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open Photography Critique"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"]
+}

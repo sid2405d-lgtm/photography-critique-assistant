@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photography Critique</title>
+  <link rel="stylesheet" href="critique.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Photography Critique</h1>
+    <p class="tagline">Expert feedback across genres via Gemini Flash Lite (3.x) — upload a JPEG, PNG, or WebP from disk.</p>
+  </header>
+
+  <section id="keyBanner" class="banner banner-warn hidden" role="status"></section>
+  <section id="errorBanner" class="banner banner-error hidden" role="alert"></section>
+
+  <section class="panel upload-panel">
+    <label class="dropzone" id="dropzone" for="fileInput">
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden />
+      <span class="dropzone-title">Drop a photo here</span>
+      <span class="dropzone-sub">or click to choose a file</span>
+    </label>
+    <p class="hint">Max file size ~12&nbsp;MB. Export RAW to JPEG/PNG first — RAW files are not supported.</p>
+    <div class="actions">
+      <button type="button" id="critiqueBtn" class="btn primary" disabled>Get critique</button>
+      <button type="button" id="clearBtn" class="btn" disabled>Clear</button>
+      <a id="optionsLink" class="link" href="#">Extension options (API key)</a>
+    </div>
+    <p id="fileName" class="file-name muted"></p>
+  </section>
+
+  <section id="previewPanel" class="panel preview-panel hidden">
+    <h2>Preview</h2>
+    <img id="preview" alt="Selected photo preview" />
+  </section>
+
+  <section id="resultPanel" class="panel result-panel hidden">
+    <h2>Critique</h2>
+    <article id="critiqueOut" class="critique-out"></article>
+  </section>
+
+  <footer class="footer muted">
+    Images are sent to Google’s Gemini API using your API key only when you click “Get critique”.
+  </footer>
+
+  <script src="critique.js"></script>
+</body>
+</html>

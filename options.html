@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photography Critique — Options</title>
+  <style>
+    :root {
+      --bg: #0f1114;
+      --surface: #1a1d22;
+      --border: #2a2f36;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --accent: #c9a227;
+      --ok: #81c995;
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 1.5rem clamp(1rem, 3vw, 2rem);
+      line-height: 1.5;
+      max-width: 36rem;
+    }
+    h1 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+    p { color: var(--muted); margin: 0 0 1rem; font-size: 0.95rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem; }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      max-width: 100%;
+      padding: 0.55rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      box-sizing: border-box;
+    }
+    .row { margin-bottom: 1rem; }
+    button {
+      font: inherit;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #111;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.05); }
+    #status { margin-top: 0.75rem; font-size: 0.9rem; min-height: 1.25rem; }
+    #status.ok { color: var(--ok); }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <h1>Gemini API key</h1>
+  <p>
+    Create a key in
+    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.
+    It is stored only in this browser via <code>chrome.storage.sync</code> and is never sent anywhere except Google’s Gemini API when you request a critique.
+  </p>
+  <div class="row">
+    <label for="apiKey">API key</label>
+    <input type="password" id="apiKey" autocomplete="off" spellcheck="false" placeholder="Paste your key" />
+  </div>
+  <button type="button" id="save">Save</button>
+  <button type="button" id="show" style="margin-left:0.5rem;background:var(--surface);color:var(--text);border:1px solid var(--border)">Show</button>
+  <p id="status" role="status"></p>
+  <script src="options.js"></script>
+</body>
+</html>
